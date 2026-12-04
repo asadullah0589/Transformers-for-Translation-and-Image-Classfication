@@ -1,16 +1,9 @@
-# Transformer Architectures: Sequence-to-Sequence Transformer and Vision Transformer
+# Transformers for Translation and Image Classification
 
-This project explores **Transformer architectures** in natural language processing and computer vision. Its two primary models are a custom encoder-decoder Transformer and a Vision Transformer (ViT). The Quran/Bible text and CIFAR-10 images are datasets used to train and evaluate those models.
+This project contains two applications:
 
-## Transformer models
-
-### Sequence-to-sequence Transformer
-
-The notebook trains a custom encoder-decoder Transformer on aligned English and Urdu text from the Quran and Bible datasets. It cleans the sentence pairs, tokenizes both languages with a shared SentencePiece BPE tokenizer, and trains the model with a 128-dimensional representation, 3 encoder/decoder layers, 4 attention heads, and a 6,000-piece vocabulary. An attention-based LSTM provides a non-Transformer baseline for comparison.
-
-### Vision Transformer
-
-The notebook trains a Vision Transformer from scratch. It divides each 32×32 image into 4×4-pixel patches, forming an 8×8 patch grid, and processes them with Transformer encoder blocks. Its results are compared with a patch-based CNN/MLP and a ResNet-18 transfer-learning model.
+- **English-to-Urdu translation using a Transformer**, trained on Quran and Bible datasets.
+- **Image classification using a Vision Transformer (ViT)**, trained on the CIFAR-10 dataset.
 
 The training pipelines, evaluations, and comparisons are in [`Trans_Complete.ipynb`](Trans_Complete.ipynb). The Streamlit apps load saved model artifacts for interactive inference; they do not train models.
 
