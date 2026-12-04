@@ -1,4 +1,4 @@
-# Transformers for Translation and Image Classification
+# Transformers in Machine Translation and Image Classification
 
 This project contains two applications:
 
