@@ -1,24 +1,26 @@
-# English–Urdu Translation and CIFAR-10 Classification
+# Transformer Architectures: Sequence-to-Sequence Transformer and Vision Transformer
 
-This project contains two machine-learning experiments and interactive Streamlit demos.
+This project explores **Transformer architectures** in natural language processing and computer vision. Its two primary models are a custom encoder-decoder Transformer and a Vision Transformer (ViT). The Quran/Bible text and CIFAR-10 images are datasets used to train and evaluate those models.
 
-### English-to-Urdu translation
+## Transformer models
 
-The translation system learns from aligned English and Urdu text in the Quran and Bible datasets. The notebook cleans the parallel sentence pairs, tokenizes both languages with a shared SentencePiece BPE tokenizer, and trains an encoder-decoder Transformer. The configured Transformer uses a 128-dimensional representation, 3 encoder/decoder layers, 4 attention heads, and a 6,000-piece vocabulary. An attention-based LSTM is also trained as a baseline for comparison.
+### Sequence-to-sequence Transformer
 
-### CIFAR-10 image classification
+The notebook trains a custom encoder-decoder Transformer on aligned English and Urdu text from the Quran and Bible datasets. It cleans the sentence pairs, tokenizes both languages with a shared SentencePiece BPE tokenizer, and trains the model with a 128-dimensional representation, 3 encoder/decoder layers, 4 attention heads, and a 6,000-piece vocabulary. An attention-based LSTM provides a non-Transformer baseline for comparison.
 
-The image-classification experiment trains a Vision Transformer (ViT) from scratch to classify CIFAR-10 images. It divides each 32×32 image into 4×4-pixel patches, forming an 8×8 patch grid, and processes them with Transformer encoder blocks. Its results are compared with a patch-based CNN/MLP and a ResNet-18 transfer-learning model. The Streamlit demo can display predictions and compare accuracy and inference time across all three models.
+### Vision Transformer
 
-The experiments and training pipelines are in [`Trans_Complete.ipynb`](Trans_Complete.ipynb). The Streamlit apps load saved model artifacts for interactive inference; they do not train models.
+The notebook trains a Vision Transformer from scratch. It divides each 32×32 image into 4×4-pixel patches, forming an 8×8 patch grid, and processes them with Transformer encoder blocks. Its results are compared with a patch-based CNN/MLP and a ResNet-18 transfer-learning model.
+
+The training pipelines, evaluations, and comparisons are in [`Trans_Complete.ipynb`](Trans_Complete.ipynb). The Streamlit apps load saved model artifacts for interactive inference; they do not train models.
 
 ## Project layout
 
 ```text
 .
 ├── Trans_Complete.ipynb       # Training, evaluation, plots, and comparisons
-├── streamlit_app.py           # Streamlit entry point and English→Urdu UI
-├── streamlit_cifar.py         # CIFAR-10 classification UI
+├── streamlit_app.py           # Streamlit entry point and Transformer translation demo
+├── streamlit_cifar.py         # Vision Transformer and image-model demo
 ├── requirements.txt           # Python package dependencies
 ├── .streamlit/                # Streamlit configuration
 ├── bible/                     # Bible source text and parallel split files
@@ -34,7 +36,7 @@ The experiments and training pipelines are in [`Trans_Complete.ipynb`](Trans_Com
 
 Paths in the notebook and apps are relative to the project root. Run commands from this directory.
 
-### What the folders contain
+### Data, model, and result folders
 
 | Folder | Contents and purpose |
 |---|---|
@@ -69,7 +71,7 @@ python -m pip install jupyter
 jupyter notebook
 ```
 
-## Run the Streamlit app
+## Run the Transformer demos
 
 Start the app from the project root:
 
@@ -79,9 +81,9 @@ streamlit run streamlit_app.py
 
 The navigation buttons switch between the translation and classification interfaces. The translation entry point invokes `streamlit_cifar.py` directly for the classification view; a separate `pages/` wrapper is not required.
 
-### Translation interface
+### Sequence-to-sequence Transformer demo
 
-The English-to-Urdu app:
+The app runs the trained encoder-decoder Transformer for English-to-Urdu inference:
 
 - Loads `tokenizer/joint_spm.model`.
 - Loads the Transformer weights from `checkpoints/best_model.pt`.
@@ -89,9 +91,9 @@ The English-to-Urdu app:
 - Cleans and tokenizes the entered English sentence, then generates Urdu using beam search.
 - Keeps chat history in Streamlit session state; it is not saved as a persistent chat-history file.
 
-### Classification interface
+### Vision Transformer and image-model demo
 
-The CIFAR-10 app loads these trained weights:
+The image demo loads the trained ViT and comparison-model weights:
 
 ```text
 q2_outputs/vit/vit_best.pt
@@ -105,14 +107,14 @@ It provides single-image predictions from all three models, visualizations of co
 
 Run notebook cells in order. The notebook reuses names such as `Config` and `evaluate_model` in later sections, so running cells out of order may replace earlier definitions.
 
-### English-to-Urdu translation
+### Encoder-decoder Transformer experiment
 
-The translation section:
+This section:
 
 1. Reads aligned `train`, `dev`, and `test` English/Urdu files from both `bible/` and `quran/`.
 2. Cleans the sentence pairs and builds a shared SentencePiece tokenizer.
 3. Encodes sentences and creates PyTorch datasets and data loaders.
-4. Defines and trains a Transformer encoder-decoder, with cross-validation code and checkpoint/resume support.
+4. Defines and trains the encoder-decoder Transformer, with cross-validation code and checkpoint/resume support.
 5. Evaluates translations and creates training, attention, and comparison outputs.
 6. Trains an LSTM encoder-decoder baseline and compares it with the Transformer.
 
@@ -127,7 +129,7 @@ quran/dev.en       quran/dev.ur
 quran/test.en      quran/test.ur
 ```
 
-Main translation outputs:
+Main sequence-to-sequence Transformer outputs:
 
 | Location | Contents |
 |---|---|
@@ -137,9 +139,9 @@ Main translation outputs:
 | `results_lstm/` | LSTM weights, loss history, metrics, and test predictions |
 | `results_compare/` | Transformer/LSTM metrics, predictions, sample comparisons, and plots |
 
-### CIFAR-10 classification
+### Vision Transformer experiment
 
-The CIFAR-10 section downloads/loads the dataset with `torchvision`, applies augmentation and normalization, and trains:
+This section loads CIFAR-10 with `torchvision`, applies augmentation and normalization, and trains/evaluates:
 
 - A Vision Transformer (ViT)
 - A patch-based hybrid CNN/MLP
