@@ -1,9 +1,14 @@
 # English–Urdu Translation and CIFAR-10 Classification
 
-This project contains two machine-learning experiments:
+This project contains two machine-learning experiments and interactive Streamlit demos.
 
-1. **English-to-Urdu neural machine translation**, trained on parallel Quran and Bible text.
-2. **CIFAR-10 image classification**, comparing a Vision Transformer, a hybrid CNN/MLP, and a ResNet transfer-learning model.
+### English-to-Urdu translation
+
+The translation system learns from aligned English and Urdu text in the Quran and Bible datasets. The notebook cleans the parallel sentence pairs, tokenizes both languages with a shared SentencePiece BPE tokenizer, and trains an encoder-decoder Transformer. The configured Transformer uses a 128-dimensional representation, 3 encoder/decoder layers, 4 attention heads, and a 6,000-piece vocabulary. An attention-based LSTM is also trained as a baseline for comparison.
+
+### CIFAR-10 image classification
+
+The image-classification experiment trains a Vision Transformer (ViT) from scratch to classify CIFAR-10 images. It divides each 32×32 image into 4×4-pixel patches, forming an 8×8 patch grid, and processes them with Transformer encoder blocks. Its results are compared with a patch-based CNN/MLP and a ResNet-18 transfer-learning model. The Streamlit demo can display predictions and compare accuracy and inference time across all three models.
 
 The experiments and training pipelines are in [`Trans_Complete.ipynb`](Trans_Complete.ipynb). The Streamlit apps load saved model artifacts for interactive inference; they do not train models.
 
@@ -15,18 +20,34 @@ The experiments and training pipelines are in [`Trans_Complete.ipynb`](Trans_Com
 ├── streamlit_app.py           # Streamlit entry point and English→Urdu UI
 ├── streamlit_cifar.py         # CIFAR-10 classification UI
 ├── requirements.txt           # Python package dependencies
-├── bible/                     # English/Urdu train, dev, and test splits
-├── quran/                     # English/Urdu train, dev, and test splits
-├── tokenizer/                 # SentencePiece model and vocabulary
-├── checkpoints/               # Transformer checkpoints
-├── results/plots/             # Transformer training and attention plots
-├── results_lstm/              # LSTM baseline artifacts
-├── results_compare/           # Transformer vs. LSTM comparison results
-├── data_cifar10/              # CIFAR-10 data downloaded by torchvision
-└── q2_outputs/                # CIFAR-10 model weights, metrics, and plots
+├── .streamlit/                # Streamlit configuration
+├── bible/                     # Bible source text and parallel split files
+├── quran/                     # Quran source text and parallel split files
+├── tokenizer/                 # Shared SentencePiece tokenizer artifacts
+├── checkpoints/               # Transformer training checkpoints
+├── results/plots/             # Translation training and attention plots
+├── results_lstm/              # LSTM baseline checkpoint and outputs
+├── results_compare/           # Transformer/LSTM comparison results
+├── data_cifar10/              # Downloaded CIFAR-10 archive and extracted data
+└── q2_outputs/                # CIFAR model weights, metrics, histories, and plots
 ```
 
 Paths in the notebook and apps are relative to the project root. Run commands from this directory.
+
+### What the folders contain
+
+| Folder | Contents and purpose |
+|---|---|
+| `.streamlit/` | `config.toml` for Streamlit settings. |
+| `bible/` | Bible English/Urdu source files and aligned `train`, `dev`, and `test` split files. The notebook loader reads the split files. |
+| `quran/` | Quran English/Urdu source files and aligned `train`, `dev`, and `test` split files. The notebook loader reads the split files. |
+| `tokenizer/` | The combined text corpus used to train the tokenizer, plus `joint_spm.model` and `joint_spm.vocab`. The model is shared by the translation Transformer and LSTM. |
+| `checkpoints/` | Transformer training state: the best model, the latest resumable checkpoint, and periodic epoch checkpoints. |
+| `results/plots/` | Translation training/loss curves and saved attention visualizations. |
+| `results_lstm/` | The trained LSTM checkpoint; the notebook can also write loss, metrics, and prediction outputs here. |
+| `results_compare/` | Transformer-versus-LSTM metric summaries, predictions, sample translations, and charts. |
+| `data_cifar10/` | The CIFAR-10 download and extracted batch files used by the notebook. |
+| `q2_outputs/` | CIFAR-10 results. Its `vit/`, `hybrid_cnn_mlp/`, and `resnet_transfer/` subfolders contain each model's best weights, metrics JSON, training history, and confusion-matrix plot; comparison charts and tables are saved at the top level. |
 
 ## Requirements and setup
 
