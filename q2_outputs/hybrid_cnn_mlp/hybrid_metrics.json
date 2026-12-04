@@ -1,0 +1,13 @@
+{
+  "test_loss": 1.2671019020080567,
+  "accuracy": 54.120000000000005,
+  "precision_macro": 0.5385493133837866,
+  "recall_macro": 0.5412,
+  "f1_macro": 0.5341888225469288,
+  "inference_time_sec": 5.2152791999978945,
+  "avg_per_image_ms": 0.5215279199997895,
+  "max_gpu_mem_mb": 1799.3798828125,
+  "train_time_sec": 2172.7179232000053,
+  "best_weights": "./q2_outputs\\hybrid_cnn_mlp\\hybridcnnmlp_best.pt",
+  "history_plot": "./q2_outputs\\hybrid_cnn_mlp\\hybridcnnmlp_history.png"
+}

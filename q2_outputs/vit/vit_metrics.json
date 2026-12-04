@@ -1,0 +1,13 @@
+{
+  "test_loss": 0.6392129167556763,
+  "accuracy": 78.05,
+  "precision_macro": 0.7808322794031253,
+  "recall_macro": 0.7805,
+  "f1_macro": 0.7783197713801484,
+  "inference_time_sec": 6.989398799996707,
+  "avg_per_image_ms": 0.6989398799996707,
+  "max_gpu_mem_mb": 1799.3798828125,
+  "train_time_sec": 3233.638512000005,
+  "best_weights": "./q2_outputs\\vit\\vit_best.pt",
+  "history_plot": "./q2_outputs\\vit\\vit_history.png"
+}

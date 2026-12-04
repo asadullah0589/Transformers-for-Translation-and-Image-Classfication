@@ -1,0 +1,13 @@
+{
+  "test_loss": 1.535315231513977,
+  "accuracy": 45.17,
+  "precision_macro": 0.4522807140881864,
+  "recall_macro": 0.45170000000000005,
+  "f1_macro": 0.44909083266520256,
+  "inference_time_sec": 4.401369900006102,
+  "avg_per_image_ms": 0.44013699000061024,
+  "max_gpu_mem_mb": 1799.3798828125,
+  "train_time_sec": 1518.6428859000007,
+  "best_weights": "./q2_outputs\\resnet_transfer\\resnettl_best.pt",
+  "history_plot": "./q2_outputs\\resnet_transfer\\resnettl_history.png"
+}

@@ -1,0 +1,16 @@
+{
+  "Transformer": {
+    "bleu": 6.4457990625240145,
+    "rouge1": 0.0,
+    "rouge2": 0.0,
+    "rougeL": 0.0,
+    "perplexity": 32.304384558044745
+  },
+  "LSTM": {
+    "bleu": 3.4111953298172413,
+    "rouge1": 0.0,
+    "rouge2": 0.0,
+    "rougeL": 0.0,
+    "perplexity": 69.56791202514528
+  }
+}
